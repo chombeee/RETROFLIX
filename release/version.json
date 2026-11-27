@@ -1,6 +1,6 @@
 {
-  "versionCode": 3,
-  "versionName": "0.3.0",
-  "apkUrl": "https://github.com/chombeee/RETROFLIX/releases/download/v0.3.0/v0.3.0.apk",
-  "notes": "OTA update, auto artwork download, ARTFLIX UI."
+  "versionCode": 4,
+  "versionName": "0.4.0",
+  "apkUrl": "https://github.com/chombeee/RETROFLIX/releases/download/v0.4.0/v0.4.0.apk",
+  "notes": "Emulator terbina dalam: tekan PLAY terus main."
 }
