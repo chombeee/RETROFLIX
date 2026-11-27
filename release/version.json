@@ -1,6 +1,6 @@
 {
-  "versionCode": 5,
-  "versionName": "0.4.1",
-  "apkUrl": "https://github.com/chombeee/RETROFLIX/releases/download/v0.4.1/v0.4.1.apk",
-  "notes": "Main terus dalam app	NES, SNES, Game Boy, Game Boy Color, GBA, Mega Drive, Master System, Game Gear, SG-1000, PC Engine, Neo Geo Pocket Color, WonderSwan Color, Atari 2600, Atari 7800, Atari Lynx, CPS1, CPS2, NeoGeo"
+  "versionCode": 7,
+  "versionName": "0.6.0",
+  "apkUrl": "https://github.com/chombeee/RETROFLIX/releases/download/v0.6.0/v0.6.0.apk",
+  "notes": "Preview semasa scroll, profile dalam pendrive, auto save dan Continue."
 }
