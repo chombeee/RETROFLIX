@@ -1,6 +1,6 @@
 {
-  "versionCode": 8,
-  "versionName": "0.6.1",
-  "apkUrl": "https://github.com/chombeee/RETROFLIX/releases/download/v0.6.1/v0.6.1.apk",
-  "notes": "Kenal nama folder biasa (PLAY STATION, GAME BOY, SEGA MEGADRIVE dll) dan gabung folder sistem yang sama."
+  "versionCode": 9,
+  "versionName": "0.7.0",
+  "apkUrl": "https://github.com/chombeee/RETROFLIX/releases/download/v0.7.0/v0.7.0.apk",
+  "notes": "N64 terus dalam app, gambar dimuat turun 4 serentak, game yang difokus didahulukan, skrin tak tidur semasa muat turun."
 }
