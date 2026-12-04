@@ -1,6 +1,6 @@
 {
-  "versionCode": 12,
-  "versionName": "0.7.3",
-  "apkUrl": "https://github.com/chombeee/RETROFLIX/releases/download/v0.7.3/v0.7.3.apk",
-  "notes": "Controller sentiasa Player 1 (remote tak rampas lagi), remote masih boleh main dengan D-pad dan OK."
+  "versionCode": 14,
+  "versionName": "0.7.5",
+  "apkUrl": "https://github.com/chombeee/RETROFLIX/releases/download/v0.7.5/v0.7.5.apk",
+  "notes": "Setting baru lebih kemas dan mudah faham, butang SETTING kat skrin utama (tekan atas atau BACK)."
 }
