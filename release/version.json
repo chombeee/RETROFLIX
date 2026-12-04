@@ -1,6 +1,6 @@
 {
-  "versionCode": 14,
-  "versionName": "0.7.5",
-  "apkUrl": "https://github.com/chombeee/RETROFLIX/releases/download/v0.7.5/v0.7.5.apk",
-  "notes": "Setting baru lebih kemas dan mudah faham, butang SETTING kat skrin utama (tekan atas atau BACK)."
+  "versionCode": 15,
+  "versionName": "0.7.6",
+  "apkUrl": "https://github.com/chombeee/RETROFLIX/releases/download/v0.7.6/v0.7.6.apk",
+  "notes": "Boleh pilih tempat simpan log dalam Setting, butang Simpan log sekarang, path log ditunjuk lepas simpan."
 }
