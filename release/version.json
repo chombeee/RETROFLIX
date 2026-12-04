@@ -1,6 +1,6 @@
 {
-  "versionCode": 11,
-  "versionName": "0.7.2",
-  "apkUrl": "https://github.com/chombeee/RETROFLIX/releases/download/v0.7.2/v0.7.2.apk",
-  "notes": "PSP auto tukar ke grafik software kalau GPU TV tak support, setting Screen size (Fit to screen), lebih banyak gambar game dijumpai."
+  "versionCode": 12,
+  "versionName": "0.7.3",
+  "apkUrl": "https://github.com/chombeee/RETROFLIX/releases/download/v0.7.3/v0.7.3.apk",
+  "notes": "Controller sentiasa Player 1 (remote tak rampas lagi), remote masih boleh main dengan D-pad dan OK."
 }
