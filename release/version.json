@@ -1,6 +1,6 @@
 {
-  "versionCode": 10,
-  "versionName": "0.7.1",
-  "apkUrl": "https://github.com/chombeee/RETROFLIX/releases/download/v0.7.1/v0.7.1.apk",
-  "notes": "PSP terus dalam app (PPSSPP built-in), folder PSP REDUMP dikenal, ISO dalam zip dibuka tanpa jem."
+  "versionCode": 11,
+  "versionName": "0.7.2",
+  "apkUrl": "https://github.com/chombeee/RETROFLIX/releases/download/v0.7.2/v0.7.2.apk",
+  "notes": "PSP auto tukar ke grafik software kalau GPU TV tak support, setting Screen size (Fit to screen), lebih banyak gambar game dijumpai."
 }
