@@ -1,6 +1,6 @@
 {
-  "versionCode": 15,
-  "versionName": "0.7.6",
-  "apkUrl": "https://github.com/chombeee/RETROFLIX/releases/download/v0.7.6/v0.7.6.apk",
-  "notes": "Boleh pilih tempat simpan log dalam Setting, butang Simpan log sekarang, path log ditunjuk lepas simpan."
+  "versionCode": 16,
+  "versionName": "0.7.7",
+  "apkUrl": "https://github.com/chombeee/RETROFLIX/releases/download/v0.7.7/v0.7.7.apk",
+  "notes": "Pilih sendiri folder simpan log guna pelayar fail (memori TV atau pendrive)."
 }
