@@ -1,6 +1,6 @@
 {
-  "versionCode": 20,
-  "versionName": "0.8.2",
-  "apkUrl": "https://github.com/chombeee/RETROFLIX/releases/download/v0.8.2/v0.8.2.apk",
-  "notes": "v0.8.2: Betulkan app tertutup sendiri bila buka menu dalam game di Android 8.0. Kalau app crash, sebab sebenar disimpan dalam retroflix_log.txt bila app dibuka semula. Setting lama yang rosak tak lagi buat app crash. Update OTA terangkan kenapa APK tak boleh dipasang (key lain / versi lama). Signing key tetap supaya update sentiasa boleh dipasang."
+  "versionCode": 21,
+  "versionName": "0.8.3",
+  "apkUrl": "https://github.com/chombeee/RETROFLIX/releases/download/v0.8.3/v0.8.3.apk",
+  "notes": "v0.8.3: TV semak update setiap kali skrin utama dibuka (paling kerap 10 minit sekali), bukan sekali sahaja selepas TV dihidupkan. Termasuk semua pembaikan v0.8.2."
 }
