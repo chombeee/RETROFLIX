@@ -1,6 +1,6 @@
 {
-  "versionCode": 18,
-  "versionName": "0.8.0",
-  "apkUrl": "https://github.com/chombeee/RETROFLIX/releases/download/v0.8.0/v0.8.0.apk",
-  "notes": "v0.8.0: PSP tak crash lagi di Mi Box 3 (mod Software automatik, game dalam proses berasingan). Gambar game dimuat turun dari GitHub libretro-thumbnails dengan padanan nama pintar. Pilih sendiri folder simpan gambar. Pelayar fail baharu (cari ROM automatik, folder log, folder profile, buat folder). Setting disusun semula, tulisan lebih besar, menu dalam game dalam Bahasa Melayu."
+  "versionCode": 20,
+  "versionName": "0.8.2",
+  "apkUrl": "https://github.com/chombeee/RETROFLIX/releases/download/v0.8.2/v0.8.2.apk",
+  "notes": "v0.8.2: Betulkan app tertutup sendiri bila buka menu dalam game di Android 8.0. Kalau app crash, sebab sebenar disimpan dalam retroflix_log.txt bila app dibuka semula. Setting lama yang rosak tak lagi buat app crash. Update OTA terangkan kenapa APK tak boleh dipasang (key lain / versi lama). Signing key tetap supaya update sentiasa boleh dipasang."
 }
