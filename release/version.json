@@ -1,6 +1,6 @@
 {
-  "versionCode": 22,
-  "versionName": "0.8.4",
-  "apkUrl": "https://github.com/chombeee/RETROFLIX/releases/download/v0.8.4/v0.8.4.apk",
-  "notes": "v0.8.4: Mi Box 3 / TV RAM kecil tak lagi tertutup sendiri (muat turun gambar satu-satu, gambar lebih kecil, berhenti bila RAM hampir habis). Game PSP dan PS1 diasingkan ikut jenis cakera sebenar. Log crash disimpan dalam retroflix_crash.txt (tak tertindih). Termasuk semua pembaikan v0.8.2 dan v0.8.3."
+  "versionCode": 23,
+  "versionName": "0.8.5",
+  "apkUrl": "https://github.com/chombeee/RETROFLIX/releases/download/v0.8.5/v0.8.5.apk",
+  "notes": "v0.8.5: Game PSP dalam folder PlayStation sentiasa dibuka dengan emulator PSP. Imbasan pendrive jauh lebih laju (Mi Box 3 / NTFS). Termasuk semua pembaikan v0.8.2 hingga v0.8.4."
 }
