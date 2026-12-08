@@ -1,6 +1,6 @@
 {
-  "versionCode": 19,
-  "versionName": "0.8.1",
-  "apkUrl": "https://github.com/chombeee/RETROFLIX/releases/download/v0.8.1/v0.8.1.apk",
-  "notes": "v0.8.1: Betulkan skrin utama tersangkut 'Memuatkan senarai game' selepas update. Setting tak lagi dikongsi antara proses. Skrin loading tunjuk progres imbasan, dan kalau tersangkut lebih 20 saat, log disimpan automatik. Sokong semua jenis TV/Android: ARM 32-bit, ARM 64-bit dan x86 (core emulator ikut CPU TV). Muat turun gambar tak lagi tersekat oleh senarai gambar sistem arcade yang besar."
+  "versionCode": 18,
+  "versionName": "0.8.0",
+  "apkUrl": "https://github.com/chombeee/RETROFLIX/releases/download/v0.8.0/v0.8.0.apk",
+  "notes": "v0.8.0: PSP tak crash lagi di Mi Box 3 (mod Software automatik, game dalam proses berasingan). Gambar game dimuat turun dari GitHub libretro-thumbnails dengan padanan nama pintar. Pilih sendiri folder simpan gambar. Pelayar fail baharu (cari ROM automatik, folder log, folder profile, buat folder). Setting disusun semula, tulisan lebih besar, menu dalam game dalam Bahasa Melayu."
 }
