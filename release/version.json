@@ -1,6 +1,6 @@
 {
-  "versionCode": 26,
-  "versionName": "0.8.8",
-  "apkUrl": "https://github.com/chombeee/RETROFLIX/releases/download/v0.8.8/v0.8.8.apk",
-  "notes": "v0.8.8: Joystick tanpa analog kini dikenal (A/B/X/Y/START jalan), OK remote = butang X pada PSP/PS1, menu game ada Tekan START/SELECT, setting Kelajuan PSP."
+  "versionCode": 27,
+  "versionName": "0.8.9",
+  "apkUrl": "https://github.com/chombeee/RETROFLIX/releases/download/v0.8.9/v0.8.9.apk",
+  "notes": "v0.8.9: Muat turun gambar tak mula semula dari 1 (tunjuk baki), tak berhenti sebab satu download gagal. Termasuk pembaikan joystick, remote dan Kelajuan PSP dari v0.8.8."
 }
