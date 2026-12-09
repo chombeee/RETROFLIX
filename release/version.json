@@ -1,6 +1,6 @@
 {
-  "versionCode": 25,
-  "versionName": "0.8.7",
-  "apkUrl": "https://github.com/chombeee/RETROFLIX/releases/download/v0.8.7/v0.8.7.apk",
-  "notes": "v0.8.7: Betulkan PSP crash pada frame pertama (PPSSPP mod software): emulator tunggu game siap dimuatkan dulu. Sekatan PSP dibuka semula."
+  "versionCode": 26,
+  "versionName": "0.8.8",
+  "apkUrl": "https://github.com/chombeee/RETROFLIX/releases/download/v0.8.8/v0.8.8.apk",
+  "notes": "v0.8.8: Joystick tanpa analog kini dikenal (A/B/X/Y/START jalan), OK remote = butang X pada PSP/PS1, menu game ada Tekan START/SELECT, setting Kelajuan PSP."
 }
