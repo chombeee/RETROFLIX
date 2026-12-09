@@ -1,6 +1,6 @@
 {
-  "versionCode": 23,
-  "versionName": "0.8.5",
-  "apkUrl": "https://github.com/chombeee/RETROFLIX/releases/download/v0.8.5/v0.8.5.apk",
-  "notes": "v0.8.5: Game PSP dalam folder PlayStation sentiasa dibuka dengan emulator PSP. Imbasan pendrive jauh lebih laju (Mi Box 3 / NTFS). Termasuk semua pembaikan v0.8.2 hingga v0.8.4."
+  "versionCode": 24,
+  "versionName": "0.8.6",
+  "apkUrl": "https://github.com/chombeee/RETROFLIX/releases/download/v0.8.6/v0.8.6.apk",
+  "notes": "v0.8.6: Betulkan amaran palsu 'ditutup oleh Android' bila balik dari game. Test core boleh jalan semula."
 }
