@@ -1,6 +1,6 @@
 {
-  "versionCode": 24,
-  "versionName": "0.8.6",
-  "apkUrl": "https://github.com/chombeee/RETROFLIX/releases/download/v0.8.6/v0.8.6.apk",
-  "notes": "v0.8.6: Betulkan amaran palsu 'ditutup oleh Android' bila balik dari game. Test core boleh jalan semula."
+  "versionCode": 25,
+  "versionName": "0.8.7",
+  "apkUrl": "https://github.com/chombeee/RETROFLIX/releases/download/v0.8.7/v0.8.7.apk",
+  "notes": "v0.8.7: Betulkan PSP crash pada frame pertama (PPSSPP mod software): emulator tunggu game siap dimuatkan dulu. Sekatan PSP dibuka semula."
 }
