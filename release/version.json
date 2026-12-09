@@ -1,6 +1,6 @@
 {
-  "versionCode": 27,
-  "versionName": "0.8.9",
-  "apkUrl": "https://github.com/chombeee/RETROFLIX/releases/download/v0.8.9/v0.8.9.apk",
-  "notes": "v0.8.9: Muat turun gambar tak mula semula dari 1 (tunjuk baki), tak berhenti sebab satu download gagal. Termasuk pembaikan joystick, remote dan Kelajuan PSP dari v0.8.8."
+  "versionCode": 28,
+  "versionName": "0.8.10",
+  "apkUrl": "https://github.com/chombeee/RETROFLIX/releases/download/v0.8.10/v0.8.10.apk",
+  "notes": "v0.8.10: Pembaikan joystick untuk semua game. Controller pertama yang ditekan dalam game sentiasa Player 1 (PSP/PS1 baca Player 1 sahaja). PS1 guna DualShock (analog stick berfungsi). Stick kiri jadi D-pad untuk NES, SNES, GBA, Sega, arcade dll. Picu L2/R2 analog berfungsi. Senarai controller ditulis dalam log."
 }
