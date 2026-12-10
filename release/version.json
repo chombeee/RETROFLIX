@@ -1,6 +1,6 @@
 {
-  "versionCode": 28,
-  "versionName": "0.8.10",
-  "apkUrl": "https://github.com/chombeee/RETROFLIX/releases/download/v0.8.10/v0.8.10.apk",
-  "notes": "v0.8.10: Pembaikan joystick untuk semua game. Controller pertama yang ditekan dalam game sentiasa Player 1 (PSP/PS1 baca Player 1 sahaja). PS1 guna DualShock (analog stick berfungsi). Stick kiri jadi D-pad untuk NES, SNES, GBA, Sega, arcade dll. Picu L2/R2 analog berfungsi. Senarai controller ditulis dalam log."
+  "versionCode": 29,
+  "versionName": "0.8.11",
+  "apkUrl": "https://github.com/chombeee/RETROFLIX/releases/download/v0.8.11/v0.8.11.apk",
+  "notes": "v0.8.11: Setting → Controller: set butang mana-mana controller (tekan satu-satu), dipakai untuk semua game. Controller yang tak dikenali kini boleh diguna."
 }
