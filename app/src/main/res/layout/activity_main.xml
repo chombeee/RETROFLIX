@@ -63,8 +63,8 @@
         <androidx.recyclerview.widget.RecyclerView
             android:id="@+id/sysList"
             android:layout_width="match_parent"
-            android:layout_height="318dp"
-            android:layout_marginTop="52dp"
+            android:layout_height="340dp"
+            android:layout_marginTop="66dp"
             android:clipChildren="false"
             android:clipToPadding="false"
             android:descendantFocusability="blocksDescendants"
@@ -77,20 +77,20 @@
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:layout_gravity="center_horizontal"
-            android:layout_marginTop="368dp"
+            android:layout_marginTop="412dp"
             android:ellipsize="end"
             android:maxWidth="820dp"
             android:maxLines="1"
             android:tag="font:circular_black"
             android:textColor="#FFFFFF"
-            android:textSize="30sp" />
+            android:textSize="34sp" />
 
         <TextView
             android:id="@+id/sysMeta"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:layout_gravity="center_horizontal"
-            android:layout_marginTop="408dp"
+            android:layout_marginTop="462dp"
             android:gravity="center"
             android:maxWidth="780dp"
             android:maxLines="1"
@@ -107,6 +107,7 @@
             android:layout_height="72dp"
             android:layout_gravity="center_horizontal"
             android:layout_marginTop="434dp"
+            android:visibility="gone"
             android:clipChildren="false"
             android:clipToPadding="false"
             android:descendantFocusability="blocksDescendants"

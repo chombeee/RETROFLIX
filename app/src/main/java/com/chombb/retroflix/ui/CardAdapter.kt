@@ -18,7 +18,7 @@ import com.chombb.retroflix.R
 class CardAdapter(private val kind: Kind) : RecyclerView.Adapter<CardAdapter.VH>() {
     /** Card size in dp (frame included) and how much the selected card grows. */
     enum class Kind(val widthDp: Int, val heightDp: Int, val scale: Float, val dimOthers: Boolean) {
-        CONSOLE(252, 290, 1.08f, dimOthers = true),
+        CONSOLE(272, 314, 1.07f, dimOthers = true),
         GAME(340, 196, 1.08f, dimOthers = false),
         RECENT(112, 64, 1.08f, dimOthers = false),
     }

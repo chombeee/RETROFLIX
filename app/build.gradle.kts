@@ -11,8 +11,8 @@ android {
         applicationId = "com.chombb.retroflix"
         minSdk = 21
         targetSdk = 34
-        versionCode = 32
-        versionName = "0.8.14"
+        versionCode = 33
+        versionName = "0.8.15"
         ndk {
             // Every CPU type Android TVs use; the matching cores are downloaded (BuiltinCores.ABI).
             abiFilters += listOf("armeabi-v7a", "arm64-v8a", "x86", "x86_64")

@@ -1,3 +1,4 @@
+v0.8.15: Menu utama cuma konsol: kad lebih besar di tengah, baris "Baru dimain" dibuang.
 v0.8.14: Semua tulisan dan kad lebih besar, senang dibaca dari jauh. Menu utama: kad konsol duduk di tengah. "Baru dimain" tak tukar tulisan besar lagi. Senarai game: butang MAIN tak bertindih dengan baris game, kad game lebih besar.
 v0.8.13: Muka hadapan baru. Menu utama: pilih konsol (kiri/kanan), OK untuk masuk. Dalam konsol: gambar besar + baris game, dan baris "Baru dimain" untuk terus sambung. Konsol yang tak boleh main di TV ini (contoh N64 di Mi Box 3 tanpa Mupen64Plus FZ) jadi kelabu dengan sebabnya, bukan tertutup sendiri.
 v0.8.12: Pembaikan skrin berkelip (flicker) di menu game, skrin diam dan game 30 fps.

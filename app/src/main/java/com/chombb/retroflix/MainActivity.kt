@@ -830,7 +830,7 @@ class MainActivity : Activity(), ScrapeRunner.Listener {
         private const val SLIDE_MS = 2500L
         private const val JUMP = 10
         /** Cards in "Baru dimain": main menu (all consoles), and inside one console. */
-        private const val RECENT_MENU = 6
+        private const val RECENT_MENU = 0 // main menu shows consoles only
         /** 0: inside a console the row of big game pictures gets all the room. */
         private const val RECENT_GAMES = 0
         private const val WHITE = 0xFFFFFFFF.toInt()
