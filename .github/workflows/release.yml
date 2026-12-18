@@ -32,7 +32,13 @@ jobs:
             exit 1
           fi
           mkdir -p keystore
-          printf '%s' "$KEY" | sed '/-----/d' | tr -d '\r\n ' | base64 -d > keystore/retroflix.jks
+          # Text made by certutil (header lines, Windows line ends) or pasted with stray characters:
+          # keep only the base64 alphabet.
+          printf '%s' "$KEY" | sed '/-----/d' | tr -cd 'A-Za-z0-9+/=' > key.b64
+          echo "Key text: $(wc -c < key.b64) characters"
+          base64 -d -i key.b64 > keystore/retroflix.jks || true
+          rm -f key.b64
+          echo "Key file: $(wc -c < keystore/retroflix.jks) bytes"
           keytool -list -keystore keystore/retroflix.jks -storepass android -alias androiddebugkey > /dev/null \
             || { echo "::error::Secret RETROFLIX_KEYSTORE bukan kunci yang betul."; exit 1; }
 
