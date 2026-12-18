@@ -1,0 +1,12 @@
+.gradle/
+build/
+app/build/
+local.properties
+*.iml
+.idea/
+out/
+tools/typecheck/stubs/
+.kotlin/
+
+# Signing key: back it up, but never publish it.
+keystore/

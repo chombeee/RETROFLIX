@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<paths>
+    <!-- ROMs may live anywhere (internal storage or USB), so expose the whole filesystem read-only via granted URIs. -->
+    <root-path name="root" path="/" />
+</paths>

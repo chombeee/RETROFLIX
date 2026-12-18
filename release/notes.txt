@@ -1,0 +1,6 @@
+v0.8.14: Semua tulisan dan kad lebih besar, senang dibaca dari jauh. Menu utama: kad konsol duduk di tengah. "Baru dimain" tak tukar tulisan besar lagi. Senarai game: butang MAIN tak bertindih dengan baris game, kad game lebih besar.
+v0.8.13: Muka hadapan baru. Menu utama: pilih konsol (kiri/kanan), OK untuk masuk. Dalam konsol: gambar besar + baris game, dan baris "Baru dimain" untuk terus sambung. Konsol yang tak boleh main di TV ini (contoh N64 di Mi Box 3 tanpa Mupen64Plus FZ) jadi kelabu dengan sebabnya, bukan tertutup sendiri.
+v0.8.12: Pembaikan skrin berkelip (flicker) di menu game, skrin diam dan game 30 fps.
+v0.8.11: Setting → Controller: set butang mana-mana controller (tekan satu-satu), dipakai untuk semua game. Controller yang tak dikenali kini boleh diguna.
+v0.8.10: Pembaikan joystick untuk semua game. Controller pertama yang ditekan dalam game sentiasa Player 1 (PSP/PS1 baca Player 1 sahaja). PS1 guna DualShock (analog stick berfungsi). Stick kiri jadi D-pad untuk NES, SNES, GBA, Sega, arcade dll. Picu L2/R2 analog berfungsi. Senarai controller ditulis dalam log.
+Lebih lancar: TV ditukar ke 60 Hz semasa game (kalau TV keluar 50 Hz), buffer bunyi lebih besar (kurang tersekat/berdetik), frame berulang tak dilukis semula.

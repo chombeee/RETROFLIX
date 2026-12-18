@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- A card on the main screen (console or game). Corners also clip the picture (clipToOutline). -->
+<shape xmlns:android="http://schemas.android.com/apk/res/android">
+    <solid android:color="#FF1E1E26" />
+    <corners android:radius="8dp" />
+</shape>

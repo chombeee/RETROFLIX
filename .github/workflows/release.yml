@@ -1,0 +1,93 @@
+# Builds the APK on GitHub and publishes it, so nothing has to be built or uploaded by hand.
+# Runs when the version in app/build.gradle.kts changes (or from the Actions tab: "Run workflow").
+# Needs the repository secret RETROFLIX_KEYSTORE: the PC's signing key (keystore\retroflix.jks)
+# as text, made by tools\github_key.bat. The TV only accepts an update signed with that same key.
+name: Build & release APK
+
+on:
+  push:
+    branches: [main]
+    paths: ["app/build.gradle.kts"]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: release
+  cancel-in-progress: false
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Signing key
+        env:
+          KEY: ${{ secrets.RETROFLIX_KEYSTORE }}
+        run: |
+          if [ -z "$KEY" ]; then
+            echo "::error::Secret RETROFLIX_KEYSTORE belum diisi. Jalankan tools\\github_key.bat di PC dan ikut arahannya."
+            exit 1
+          fi
+          mkdir -p keystore
+          printf '%s' "$KEY" | sed '/-----/d' | tr -d '\r\n ' | base64 -d > keystore/retroflix.jks
+          keytool -list -keystore keystore/retroflix.jks -storepass android -alias androiddebugkey > /dev/null \
+            || { echo "::error::Secret RETROFLIX_KEYSTORE bukan kunci yang betul."; exit 1; }
+
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "17"
+
+      - uses: gradle/actions/setup-gradle@v4
+
+      - name: Version
+        id: v
+        run: |
+          echo "code=$(grep -oP 'versionCode = \K[0-9]+' app/build.gradle.kts)" >> "$GITHUB_OUTPUT"
+          echo "name=$(grep -oP 'versionName = "\K[^"]+' app/build.gradle.kts)" >> "$GITHUB_OUTPUT"
+
+      - name: Build APK
+        run: |
+          chmod +x gradlew
+          ./gradlew --no-daemon assembleRelease
+          ls -la app/build/outputs/apk/release/
+
+      - name: Publish release
+        env:
+          GH_TOKEN: ${{ github.token }}
+          NAME: ${{ steps.v.outputs.name }}
+        run: |
+          APK="app/build/outputs/apk/release/v${NAME}.apk"
+          head -n 1 release/notes.txt > notes.md
+          if gh release view "v${NAME}" > /dev/null 2>&1; then
+            gh release upload "v${NAME}" "$APK" --clobber
+          else
+            gh release create "v${NAME}" "$APK" --title "v${NAME}" --notes-file notes.md
+          fi
+
+      - name: Point the TVs at the new version (release/version.json)
+        env:
+          CODE: ${{ steps.v.outputs.code }}
+          NAME: ${{ steps.v.outputs.name }}
+        run: |
+          python3 - <<'PY'
+          import json, os
+          name, code = os.environ["NAME"], int(os.environ["CODE"])
+          notes = open("release/notes.txt", encoding="utf-8").readline().strip()
+          data = {
+              "versionCode": code,
+              "versionName": name,
+              "apkUrl": f"https://github.com/${{ github.repository }}/releases/download/v{name}/v{name}.apk",
+              "notes": notes,
+          }
+          with open("release/version.json", "w", encoding="utf-8") as f:
+              json.dump(data, f, ensure_ascii=False, indent=2)
+              f.write("\n")
+          PY
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add release/version.json
+          git diff --cached --quiet || { git commit -m "version.json: v${NAME}" && git push; }

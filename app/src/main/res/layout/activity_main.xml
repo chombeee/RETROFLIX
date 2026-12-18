@@ -1,0 +1,361 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  Designed for a 960x540dp TV canvas (1080p @ xhdpi). Two screens in one:
+  sysPane  = main menu: console cards (left/right) + "Baru dimain" row.
+  gamePane = one console's games: big picture + info on top, rows of game cards below.
+-->
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@color/rf_bg"
+    android:clipChildren="false">
+
+    <ImageView
+        android:id="@+id/bg"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:importantForAccessibility="no"
+        android:scaleType="centerCrop" />
+
+    <!-- Second background: images are loaded into the hidden one, then the two swap (no black flash). -->
+    <ImageView
+        android:id="@+id/bg2"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:importantForAccessibility="no"
+        android:scaleType="centerCrop"
+        android:visibility="invisible" />
+
+    <TextureView
+        android:id="@+id/video"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:visibility="invisible" />
+
+    <!-- Main menu: the whole picture is darkened so the cards stand out. -->
+    <View
+        android:id="@+id/dim"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:background="#000000"
+        android:alpha="0.72" />
+
+    <View
+        android:id="@+id/scrimLeft"
+        android:layout_width="620dp"
+        android:layout_height="match_parent"
+        android:background="@drawable/scrim_left" />
+
+    <View
+        android:id="@+id/scrimRows"
+        android:layout_width="match_parent"
+        android:layout_height="340dp"
+        android:layout_gravity="bottom"
+        android:background="@drawable/scrim_rows" />
+
+    <!-- ================================================= main menu (pick a console) -->
+    <FrameLayout
+        android:id="@+id/sysPane"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:clipChildren="false">
+
+        <androidx.recyclerview.widget.RecyclerView
+            android:id="@+id/sysList"
+            android:layout_width="match_parent"
+            android:layout_height="318dp"
+            android:layout_marginTop="52dp"
+            android:clipChildren="false"
+            android:clipToPadding="false"
+            android:descendantFocusability="blocksDescendants"
+            android:focusable="false"
+            android:overScrollMode="never"
+            android:scrollbars="none" />
+
+        <TextView
+            android:id="@+id/sysName"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_gravity="center_horizontal"
+            android:layout_marginTop="368dp"
+            android:ellipsize="end"
+            android:maxWidth="820dp"
+            android:maxLines="1"
+            android:tag="font:circular_black"
+            android:textColor="#FFFFFF"
+            android:textSize="30sp" />
+
+        <TextView
+            android:id="@+id/sysMeta"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_gravity="center_horizontal"
+            android:layout_marginTop="408dp"
+            android:gravity="center"
+            android:maxWidth="780dp"
+            android:maxLines="1"
+            android:ellipsize="end"
+            android:tag="font:opensans_semibold"
+            android:textColor="#CCFFFFFF"
+            android:textSize="16sp" />
+
+
+        <!-- Games played lately: ▼ from the consoles. -->
+        <androidx.recyclerview.widget.RecyclerView
+            android:id="@+id/recentList"
+            android:layout_width="wrap_content"
+            android:layout_height="72dp"
+            android:layout_gravity="center_horizontal"
+            android:layout_marginTop="434dp"
+            android:clipChildren="false"
+            android:clipToPadding="false"
+            android:descendantFocusability="blocksDescendants"
+            android:focusable="false"
+            android:overScrollMode="never"
+            android:scrollbars="none" />
+    </FrameLayout>
+
+    <!-- ================================================= one console's games -->
+    <FrameLayout
+        android:id="@+id/gamePane"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:clipChildren="false"
+        android:visibility="gone">
+
+        <LinearLayout
+            android:id="@+id/info"
+            android:layout_width="480dp"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="30dp"
+            android:layout_marginTop="50dp"
+            android:orientation="vertical">
+
+            <FrameLayout
+                android:layout_width="match_parent"
+                android:layout_height="72dp">
+
+                <TextView
+                    android:id="@+id/title"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_gravity="bottom"
+                    android:ellipsize="end"
+                    android:includeFontPadding="false"
+                    android:maxLines="2"
+                    android:tag="font:circular_black"
+                    android:textColor="#FFFFFF"
+                    android:textSize="34sp" />
+
+                <ImageView
+                    android:id="@+id/gameLogo"
+                    android:layout_width="320dp"
+                    android:layout_height="72dp"
+                    android:importantForAccessibility="no"
+                    android:scaleType="fitStart"
+                    android:visibility="gone" />
+            </FrameLayout>
+
+            <TextView
+                android:id="@+id/meta"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="8dp"
+                android:ellipsize="end"
+                android:maxLines="1"
+                android:tag="font:opensans_semibold"
+                android:textColor="#FFFFFF"
+                android:textSize="17sp" />
+
+            <TextView
+                android:id="@+id/desc"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="4dp"
+                android:ellipsize="end"
+                android:lineSpacingExtra="1dp"
+                android:maxLines="2"
+                android:tag="font:circular_book"
+                android:textColor="@color/rf_text_dim"
+                android:textSize="15sp" />
+
+            <LinearLayout
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="10dp"
+                android:orientation="horizontal">
+
+                <TextView
+                    android:id="@+id/btnPlay"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:background="@drawable/btn_play"
+                    android:paddingStart="18dp"
+                    android:paddingEnd="18dp"
+                    android:paddingTop="6dp"
+                    android:paddingBottom="6dp"
+                    android:tag="font:opensans_semibold"
+                    android:text="▶  MAIN"
+                    android:textColor="#FFFFFF"
+                    android:textSize="16sp" />
+
+                <TextView
+                    android:id="@+id/btnSecond"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginStart="10dp"
+                    android:background="@drawable/btn_outline"
+                    android:ellipsize="end"
+                    android:maxLines="1"
+                    android:maxWidth="260dp"
+                    android:paddingStart="18dp"
+                    android:paddingEnd="18dp"
+                    android:paddingTop="6dp"
+                    android:paddingBottom="6dp"
+                    android:tag="font:opensans_semibold"
+                    android:textAllCaps="true"
+                    android:textColor="#FFFFFF"
+                    android:textSize="16sp" />
+            </LinearLayout>
+        </LinearLayout>
+
+        <TextView
+            android:id="@+id/rowLabel"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="30dp"
+            android:layout_marginTop="250dp"
+            android:tag="font:circular_black"
+            android:text="Semua game"
+            android:textColor="#FFFFFF"
+            android:textSize="19sp" />
+
+        <TextView
+            android:id="@+id/rowCount"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_gravity="end"
+            android:layout_marginEnd="30dp"
+            android:layout_marginTop="253dp"
+            android:tag="font:opensans_semibold"
+            android:textColor="#CCFFFFFF"
+            android:textSize="16sp" />
+
+        <androidx.recyclerview.widget.RecyclerView
+            android:id="@+id/gameList"
+            android:layout_width="match_parent"
+            android:layout_height="226dp"
+            android:layout_marginTop="276dp"
+            android:clipChildren="false"
+            android:clipToPadding="false"
+            android:descendantFocusability="blocksDescendants"
+            android:focusable="false"
+            android:overScrollMode="never"
+            android:paddingStart="24dp"
+            android:paddingEnd="24dp"
+            android:scrollbars="none" />
+
+        <TextView
+            android:id="@+id/recentLabel2"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="30dp"
+            android:layout_marginTop="410dp"
+            android:tag="font:circular_black"
+            android:textColor="#DDFFFFFF"
+            android:textSize="17sp" />
+
+        <androidx.recyclerview.widget.RecyclerView
+            android:id="@+id/recentList2"
+            android:layout_width="match_parent"
+            android:layout_height="72dp"
+            android:layout_marginTop="432dp"
+            android:clipChildren="false"
+            android:clipToPadding="false"
+            android:descendantFocusability="blocksDescendants"
+            android:focusable="false"
+            android:overScrollMode="never"
+            android:paddingStart="24dp"
+            android:paddingEnd="24dp"
+            android:scrollbars="none" />
+    </FrameLayout>
+
+    <!-- ================================================= top bar -->
+    <TextView
+        android:id="@+id/header"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginStart="30dp"
+        android:layout_marginTop="14dp"
+        android:tag="font:steelfish"
+        android:text="ARTFLIX"
+        android:textColor="@color/rf_red"
+        android:textSize="26sp" />
+
+    <!-- Where we are (console name in the game list) and the picture download status. -->
+    <TextView
+        android:id="@+id/crumb"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginStart="118dp"
+        android:layout_marginTop="22dp"
+        android:tag="font:circular_book"
+        android:textColor="#E0FFFFFF"
+        android:textSize="17sp" />
+
+    <TextView
+        android:id="@+id/settingsBtn"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_gravity="top|end"
+        android:layout_marginEnd="96dp"
+        android:layout_marginTop="14dp"
+        android:background="@drawable/settings_chip"
+        android:paddingStart="16dp"
+        android:paddingEnd="16dp"
+        android:paddingTop="6dp"
+        android:paddingBottom="6dp"
+        android:tag="font:opensans_semibold"
+        android:text="⚙  SETTING"
+        android:textColor="#FFFFFF"
+        android:textSize="16sp" />
+
+    <TextClock
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_gravity="top|end"
+        android:layout_marginEnd="30dp"
+        android:layout_marginTop="20dp"
+        android:format12Hour="h:mm"
+        android:format24Hour="HH:mm"
+        android:tag="font:opensans_semibold"
+        android:textColor="#E0FFFFFF"
+        android:textSize="17sp" />
+
+    <!-- ================================================= remote buttons for this screen -->
+    <TextView
+        android:id="@+id/footer"
+        android:layout_width="match_parent"
+        android:layout_height="34dp"
+        android:layout_gravity="bottom"
+        android:background="#D9000000"
+        android:gravity="center"
+        android:maxLines="1"
+        android:tag="font:opensans_semibold"
+        android:textColor="#FFFFFFFF"
+        android:textSize="15sp" />
+
+    <TextView
+        android:id="@+id/message"
+        android:layout_width="600dp"
+        android:layout_height="wrap_content"
+        android:layout_gravity="center"
+        android:background="#E6000000"
+        android:gravity="center"
+        android:lineSpacingExtra="4dp"
+        android:padding="28dp"
+        android:tag="font:opensans_semibold"
+        android:textColor="#FFFFFF"
+        android:textSize="19sp"
+        android:visibility="gone" />
+</FrameLayout>
