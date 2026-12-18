@@ -1,6 +1,6 @@
 {
-  "versionCode": 29,
-  "versionName": "0.8.11",
-  "apkUrl": "https://github.com/chombeee/RETROFLIX/releases/download/v0.8.11/v0.8.11.apk",
-  "notes": "v0.8.11: Setting → Controller: set butang mana-mana controller (tekan satu-satu), dipakai untuk semua game. Controller yang tak dikenali kini boleh diguna."
+  "versionCode": 33,
+  "versionName": "0.8.15",
+  "apkUrl": "https://github.com/chombeee/RETROFLIX/releases/download/v0.8.15/v0.8.15.apk",
+  "notes": "v0.8.15: Menu utama cuma konsol: kad lebih besar di tengah, baris \"Baru dimain\" dibuang."
 }
