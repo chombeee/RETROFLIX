@@ -118,6 +118,7 @@ class GameActivity : ComponentActivity() {
         this.core = core
         prefs = Prefs(this)
         Controllers.loadMappings(prefs) // buttons set in Setting → Controller
+        stickAnalogOnly = prefs.stickAnalogOnly(stickKey)
         storage = Sinks.choose(this, prefs.romRoot)
         glesMajor = runCatching {
             (getSystemService(Context.ACTIVITY_SERVICE) as ActivityManager).deviceConfigurationInfo.reqGlEsVersion shr 16
@@ -520,7 +521,7 @@ class GameActivity : ComponentActivity() {
         val active = s.pressed.isNotEmpty() || listOf(MotionEvent.AXIS_LTRIGGER, MotionEvent.AXIS_RTRIGGER).any { std(it) >= StickInput.PRESS } || listOf(hatX, hatY, lx, ly, rx, ry).any { kotlin.math.abs(it) >= StickInput.PRESS }
         val port = Controllers.motionPort(event.device, active)
         if (port < 0) return true
-        val stickDpad = StickInput.stickIsDpad(systemId)
+        val stickDpad = StickInput.stickMovesDpad(systemId, stickAnalogOnly)
         retroView.sendMotionEvent(GLRetroView.MOTION_SOURCE_DPAD,
             StickInput.dpadAxis(hatX, lx, stickDpad), StickInput.dpadAxis(hatY, ly, stickDpad), port)
         retroView.sendMotionEvent(GLRetroView.MOTION_SOURCE_ANALOG_LEFT, lx, ly, port)
@@ -535,6 +536,10 @@ class GameActivity : ComponentActivity() {
         held.clear(); held.addAll(pressed)
         return true
     }
+
+    /** This game's left stick is analog only (in-game menu, PS1). Read once: sticks move 100 times a second. */
+    private val stickKey by lazy { "$systemId/${File(romPath).name}" }
+    private var stickAnalogOnly = false
 
     /** L2/R2 held via analog triggers, per player (to send one press and one release). */
     private val triggerL = BooleanArray(4)
@@ -562,7 +567,7 @@ class GameActivity : ComponentActivity() {
         val active = listOf(hatX, hatY, lx, ly, rx, ry, lt, rt).any { kotlin.math.abs(it) >= StickInput.PRESS }
         val port = Controllers.motionPort(event.device, active)
         if (port < 0) return super.dispatchGenericMotionEvent(event)
-        val stickDpad = StickInput.stickIsDpad(systemId)
+        val stickDpad = StickInput.stickMovesDpad(systemId, stickAnalogOnly)
         retroView.sendMotionEvent(GLRetroView.MOTION_SOURCE_DPAD,
             StickInput.dpadAxis(hatX, lx, stickDpad), StickInput.dpadAxis(hatY, ly, stickDpad), port)
         retroView.sendMotionEvent(GLRetroView.MOTION_SOURCE_ANALOG_LEFT, lx, ly, port)
@@ -591,7 +596,9 @@ class GameActivity : ComponentActivity() {
         startActivityForResult(Intent(this, GameMenuActivity::class.java)
             .putExtra(GameMenuActivity.EXTRA_HAS_STATE, hasState())
             .putExtra(GameMenuActivity.EXTRA_GAME, File(romPath).nameWithoutExtension)
-            .putExtra(GameMenuActivity.EXTRA_AUTO_SAVE, prefs.autoResume), REQUEST_MENU)
+            .putExtra(GameMenuActivity.EXTRA_AUTO_SAVE, prefs.autoResume)
+            .putExtra(GameMenuActivity.EXTRA_STICK_CHOICE, StickInput.stickChoice(systemId))
+            .putExtra(GameMenuActivity.EXTRA_STICK_ANALOG, stickAnalogOnly), REQUEST_MENU)
     }
 
     @Deprecated("Deprecated in ComponentActivity")
@@ -625,6 +632,11 @@ class GameActivity : ComponentActivity() {
                 GameMenuActivity.RESULT_LOAD -> {
                     val bytes = readSave(SaveNames.STATE)
                     if (bytes != null && retroView.unserializeState(bytes)) toast("Save state dimuatkan") else toast("Tiada save state")
+                }
+                GameMenuActivity.RESULT_STICK -> {
+                    stickAnalogOnly = !stickAnalogOnly
+                    prefs.setStickAnalogOnly(stickKey, stickAnalogOnly)
+                    toast(if (stickAnalogOnly) "Stick kiri: analog sahaja" else "Stick kiri: D-pad + analog")
                 }
                 GameMenuActivity.RESULT_START -> tapButton(KeyEvent.KEYCODE_BUTTON_START)
                 GameMenuActivity.RESULT_SELECT -> tapButton(KeyEvent.KEYCODE_BUTTON_SELECT)

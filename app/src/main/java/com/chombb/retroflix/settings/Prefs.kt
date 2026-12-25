@@ -168,6 +168,15 @@ class Prefs(ctx: Context) {
         get() = com.chombb.retroflix.core.RecentGames.parse(str("recentGames", null))
         set(v) { sp.edit().putString("recentGames", com.chombb.retroflix.core.RecentGames.encode(v)).apply() }
 
+    /** Games (system/file name) whose left stick is analog only, not also the D-pad. */
+    fun stickAnalogOnly(game: String) = game in (sp.getStringSet("stickAnalogOnly", null) ?: emptySet())
+
+    fun setStickAnalogOnly(game: String, on: Boolean) {
+        val all = HashSet(sp.getStringSet("stickAnalogOnly", null) ?: emptySet())
+        if (on) all += game else all -= game
+        sp.edit().putStringSet("stickAnalogOnly", all).apply()
+    }
+
     /** Bumped to force a library rescan (this TV only). */
     var libraryVersion: Int
         get() = int("libVersion", 0)

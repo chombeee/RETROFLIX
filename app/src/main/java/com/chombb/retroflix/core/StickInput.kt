@@ -11,6 +11,17 @@ object StickInput {
     /** True when the left stick should also move the D-pad (the core has no analog stick). */
     fun stickIsDpad(systemId: String) = systemId !in analogSystems
 
+    /**
+     * True when the user can choose, per game, whether the left stick also moves the D-pad.
+     * PS1: PCSX ReARMed's DualShock starts in digital mode and only sends the stick once a game
+     * asks for analog, so in games made before the DualShock the stick did nothing.
+     */
+    fun stickChoice(systemId: String) = systemId == "psx"
+
+    /** [stickIsDpad], plus the systems with a choice unless this game is set to [analogOnly]. */
+    fun stickMovesDpad(systemId: String, analogOnly: Boolean) =
+        stickIsDpad(systemId) || (stickChoice(systemId) && !analogOnly)
+
     /** D-pad axis (-1, 0 or 1) from the hat D-pad, or the left stick when [stickIsDpad]. */
     fun dpadAxis(hat: Float, stick: Float, stickIsDpad: Boolean): Float = when {
         hat <= -PRESS -> -1f
