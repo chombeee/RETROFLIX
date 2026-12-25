@@ -18,6 +18,13 @@ class StickInputTest {
         assertFalse(StickInput.stickIsDpad("n64"))
     }
 
+    @Test fun ps1StickAlsoMovesDpadUnlessAnalogOnly() {
+        assertTrue(StickInput.stickMovesDpad("psx", analogOnly = false))
+        assertFalse(StickInput.stickMovesDpad("psx", analogOnly = true))
+        assertFalse(StickInput.stickMovesDpad("psp", analogOnly = false))
+        assertTrue(StickInput.stickMovesDpad("snes", analogOnly = true)) // no choice there
+    }
+
     @Test fun dpadFromStick() {
         assertEquals(-1f, StickInput.dpadAxis(0f, -0.9f, true), 0f)
         assertEquals(1f, StickInput.dpadAxis(0f, 0.7f, true), 0f)
